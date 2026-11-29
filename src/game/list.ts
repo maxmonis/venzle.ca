@@ -10487,7 +10487,7 @@ let block3: Block = [
         "Bird-of-Paradise",
       ],
     },
-    hint: "Pouch, Grip, Island",
+    hint: "Pouch, Appendage, Island",
     title: "Animals",
   },
   {
@@ -10659,7 +10659,7 @@ let block3: Block = [
         "To Kill a Mockingbird",
       ],
     },
-    hint: "City, Protagonist, Century",
+    hint: "City, Name, Century",
     title: "Books",
   },
   {
@@ -10716,7 +10716,7 @@ let block3: Block = [
         "Tim Duncan",
       ],
     },
-    hint: "Motor City, College, Decade",
+    hint: "Team, College, Decade",
     title: "Basketball",
   },
   {
@@ -10764,7 +10764,7 @@ let block3: Block = [
         "The Killers",
       ],
     },
-    hint: "Country, Singer, Grammar",
+    hint: "Nationality, Gender, Quantity",
     title: "Bands",
   },
   {
