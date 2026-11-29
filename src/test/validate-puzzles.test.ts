@@ -5,6 +5,10 @@ import {
   blockDiversity,
   collisions,
   domainFor,
+  normalizeLabel,
+  overused,
+  reuse,
+  rewordings,
   runCli,
   shouldRunFromCli,
   signatures,
@@ -197,6 +201,150 @@ describe("collisions", () => {
   });
 });
 
+describe("normalizeLabel", () => {
+  it("ignores case, punctuation, hyphens, and filler words", () => {
+    expect(normalizeLabel("Played for the Red Sox")).toBe(
+      normalizeLabel("Played for Red Sox"),
+    );
+    expect(normalizeLabel("Aquatic / Semi-Aquatic")).toBe(
+      "aquatic semiaquatic",
+    );
+    expect(normalizeLabel("Is a Mammal")).toBe("mammal");
+  });
+});
+
+describe("overused", () => {
+  it("returns the top half of repeated keys, sharing ties", () => {
+    let counts = new Map([
+      ["a", 5],
+      ["b", 3],
+      ["c", 3],
+      ["d", 1],
+      ["e", 1],
+    ]);
+
+    expect([...overused(counts)]).toEqual(["a", "b", "c"]);
+  });
+
+  it("ignores keys used only once", () => {
+    expect(overused(new Map([["a", 1]])).size).toBe(0);
+  });
+});
+
+describe("reuse", () => {
+  // A puzzle whose labels and items are all derived from a tag, so tests can
+  // control exactly which ones overlap.
+  function tagged(tag: string, title = "Valid") {
+    return validPuzzle({
+      groups: {
+        [`${tag}A`]: [`${tag}1`, `${tag}2`, `${tag}3`, `${tag}4`],
+        [`${tag}B`]: [`${tag}1`, `${tag}2`, `${tag}5`, `${tag}6`],
+        [`${tag}C`]: [`${tag}1`, `${tag}3`, `${tag}5`, `${tag}7`],
+      },
+      title,
+    });
+  }
+  let limits = { previousBlock: 2, sameTitle: 2 };
+
+  it("flags labels and items from the previous block", () => {
+    let errors = reuse([tagged("x", "New")], [tagged("x", "Old")], limits);
+
+    expect(errors).toContain('New (#0): label "xA" used in previous block');
+    expect(errors).toContain('New (#0): item "x1" used in previous block');
+  });
+
+  it("ignores puzzles older than the previous block", () => {
+    let existing = [tagged("x", "Old"), tagged("y"), tagged("z")];
+
+    expect(reuse([tagged("x", "New")], existing, limits)).toEqual([]);
+  });
+
+  it("flags labels and items from recent same-title puzzles", () => {
+    let existing = [tagged("x", "Dogs"), tagged("y"), tagged("z")];
+    let errors = reuse([tagged("x", "Dogs")], existing, {
+      ...limits,
+      previousBlock: 0,
+    });
+
+    expect(errors).toContain(
+      'Dogs (#0): label "xA" used in last 2 "Dogs" puzzles',
+    );
+    expect(errors).toContain(
+      'Dogs (#0): item "x7" used in last 2 "Dogs" puzzles',
+    );
+  });
+
+  it("flags the most common labels and items for a title", () => {
+    let existing = [tagged("x", "Dogs"), tagged("x", "Dogs")];
+    let errors = reuse(
+      [tagged("x", "Dogs")],
+      [...existing, tagged("y", "Cats"), tagged("z", "Cats")],
+      limits,
+    );
+
+    expect(errors).toContain(
+      'Dogs (#0): label "xA" is among the most common for "Dogs"',
+    );
+    expect(errors).toContain(
+      'Dogs (#0): item "x1" is among the most common for "Dogs"',
+    );
+  });
+
+  it("treats earlier candidates as history and ignores case", () => {
+    let upper = validPuzzle({
+      groups: {
+        XA: ["X1", "X2", "X3", "X4"],
+        XB: ["X1", "X2", "X5", "X6"],
+        XC: ["X1", "X3", "X5", "X7"],
+      },
+      title: "Dogs",
+    });
+    let errors = reuse([tagged("x", "Dogs"), upper], [], limits);
+
+    expect(errors).toContain(
+      'Dogs (#1): label "XA" used in last 2 "Dogs" puzzles',
+    );
+  });
+
+  it("uses the default limits", () => {
+    expect(reuse([tagged("x")], [tagged("y")])).toEqual([]);
+  });
+});
+
+describe("rewordings", () => {
+  function labelled(labels: [string, string, string], title = "Valid") {
+    let [a, b, c] = labels;
+    return validPuzzle({
+      groups: {
+        [a]: ["center", "ab", "ac", "a"],
+        [b]: ["center", "ab", "bc", "b"],
+        [c]: ["center", "ac", "bc", "c"],
+      },
+      title,
+    });
+  }
+
+  it("flags a reworded label and suggests the most common spelling", () => {
+    let existing = [
+      labelled(["Played for the Red Sox", "Q", "R"]),
+      labelled(["Played for the Red Sox", "S", "T"]),
+      labelled(["Played for Red Sox", "U", "V"]),
+    ];
+    let candidate = labelled(["played for red sox!", "W", "X"], "New");
+
+    expect(rewordings([candidate], existing)).toEqual([
+      'New (#0): label "played for red sox!" rewords existing "Played for the Red Sox"',
+    ]);
+  });
+
+  it("accepts exact reuse and brand-new labels", () => {
+    let existing = [labelled(["Played for Red Sox", "Q", "R"])];
+    let candidate = labelled(["Played for Red Sox", "Brand", "New"]);
+
+    expect(rewordings([candidate], existing)).toEqual([]);
+  });
+});
+
 describe("validatePuzzles", () => {
   it("collects errors and warnings across candidates", () => {
     let bad = validPuzzle({ groups: { A: [], B: [] }, hint: "x" });
@@ -230,6 +378,18 @@ describe("validatePuzzles", () => {
       errors: [],
       warnings: [],
     });
+  });
+
+  it("adds reuse checks when there are existing puzzles", () => {
+    let { errors } = validatePuzzles(
+      [validPuzzle({ title: "New" })],
+      [validPuzzle()],
+      {
+        collide: true,
+      },
+    );
+
+    expect(errors).toContain('New (#0): label "A" used in previous block');
   });
 
   it("skips collision checks when a candidate is invalid", () => {

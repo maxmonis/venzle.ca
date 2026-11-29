@@ -40,11 +40,13 @@ fixed category slots and enforced category diversity.
    (an array of the 28 puzzle objects) and run
    `npm run validate -- path/to/draft.json --block`. The script checks the 3x4
    group shape, the 7-item overlap truth table, reuse of group labels / center
-   items against every existing puzzle, and the block-diversity limits (title
-   cap, anchor quota, domain spread), and title spacing against the catalog. Fix
-   every reported error and re-run until it exits 0. Address warnings too, or
-   explain why they are acceptable. Do not eyeball the truth table or the
-   diversity counts.
+   items against every existing puzzle, the label and item reuse limits in
+   `references/rules.md` (previous block, prior 5 same-title puzzles, top 50%
+   for the title), labels that reword an existing label instead of reusing its
+   exact string, the block-diversity limits (title cap, anchor quota, domain
+   spread), and title spacing against the catalog. Fix every reported error and
+   re-run until it exits 0. Address warnings too, or explain why they are
+   acceptable. Do not eyeball the truth table or the diversity counts.
 5. Insert and wire up. Add the new `blockN: Block` list after the latest block
    and append it in the `puzzles = demo.concat(...)` list, preserving ordering
    and formatting.

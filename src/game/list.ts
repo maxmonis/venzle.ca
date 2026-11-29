@@ -10465,6 +10465,591 @@ let block2: Block = [
   },
 ];
 
+let block3: Block = [
+  {
+    groups: {
+      Marsupial: [
+        "Common Spotted Cuscus",
+        "Virginia Opossum",
+        "Tree-Kangaroo",
+        "Wombat",
+      ],
+      "Has a Prehensile Tail": [
+        "Common Spotted Cuscus",
+        "Virginia Opossum",
+        "Green Tree Python",
+        "Kinkajou",
+      ],
+      "Native to New Guinea": [
+        "Common Spotted Cuscus",
+        "Tree-Kangaroo",
+        "Green Tree Python",
+        "Bird-of-Paradise",
+      ],
+    },
+    hint: "Pouch, Appendage, Island",
+    title: "Animals",
+  },
+  {
+    groups: {
+      Religious: [
+        "Borobudur",
+        "Angkor Wat",
+        "Parthenon",
+        "Notre-Dame de Paris",
+      ],
+      "In Asia": ["Borobudur", "Angkor Wat", "Persepolis", "Petronas Towers"],
+      "Completed Before 1000 AD": [
+        "Borobudur",
+        "Parthenon",
+        "Persepolis",
+        "Colosseum",
+      ],
+    },
+    hint: "Worship, Continent, Era",
+    title: "Landmarks",
+  },
+  {
+    groups: {
+      "Appeared in Thor: Ragnarok": [
+        "Karl Urban",
+        "Taika Waititi",
+        "Benedict Cumberbatch",
+        "Jeff Goldblum",
+      ],
+      "Born in New Zealand": [
+        "Karl Urban",
+        "Taika Waititi",
+        "Bret McKenzie",
+        "Russell Crowe",
+      ],
+      "Appeared in Hobbit/LOTR": [
+        "Karl Urban",
+        "Benedict Cumberbatch",
+        "Bret McKenzie",
+        "Viggo Mortensen",
+      ],
+    },
+    hint: "Asgard, Birthplace, Middle-earth",
+    title: "Actors",
+  },
+  {
+    groups: {
+      Venomous: [
+        "Coral Snake",
+        "Western Diamondback Rattlesnake",
+        "King Cobra",
+        "Puff Adder",
+      ],
+      "Native to the Americas": [
+        "Coral Snake",
+        "Western Diamondback Rattlesnake",
+        "Corn Snake",
+        "Boa Constrictor",
+      ],
+      "Lays Eggs": ["Coral Snake", "King Cobra", "Corn Snake", "Ball Python"],
+    },
+    hint: "Bite, Hemisphere, Birth",
+    title: "Snakes",
+  },
+  {
+    groups: {
+      "Released in the 1990s": [
+        "Gran Turismo",
+        "Need for Speed",
+        "Crash Bandicoot",
+        "Doom",
+      ],
+      "Racing Game": [
+        "Gran Turismo",
+        "Need for Speed",
+        "MotorStorm",
+        "Mario Kart 8",
+      ],
+      "Published by Sony": [
+        "Gran Turismo",
+        "Crash Bandicoot",
+        "MotorStorm",
+        "The Last of Us",
+      ],
+    },
+    hint: "Decade, Genre, Publisher",
+    title: "Video Games",
+  },
+  {
+    groups: {
+      "Directed by Ridley Scott": [
+        "Prometheus",
+        "Alien",
+        "Exodus: Gods and Kings",
+        "Black Hawk Down",
+      ],
+      "Set in Outer Space": ["Prometheus", "Alien", "Gravity", "Aliens"],
+      "Released in the 2010s": [
+        "Prometheus",
+        "Exodus: Gods and Kings",
+        "Gravity",
+        "Whiplash",
+      ],
+    },
+    hint: "Director, Setting, Decade",
+    title: "Movies",
+  },
+  {
+    groups: {
+      "Born in Venezuela": [
+        "Freddy García",
+        "Luis Aparicio",
+        "Johan Santana",
+        "Miguel Cabrera",
+      ],
+      "Played for the White Sox": [
+        "Freddy García",
+        "Luis Aparicio",
+        "Mark Buehrle",
+        "Frank Thomas",
+      ],
+      Pitcher: [
+        "Freddy García",
+        "Johan Santana",
+        "Mark Buehrle",
+        "Greg Maddux",
+      ],
+    },
+    hint: "Country, Team, Position",
+    title: "Baseball",
+  },
+  {
+    groups: {
+      Spanish: ["Joan Miró", "Juan Gris", "Salvador Dalí", "Diego Velázquez"],
+      "Born in the 19th Century": [
+        "Joan Miró",
+        "Juan Gris",
+        "René Magritte",
+        "Claude Monet",
+      ],
+      Surrealist: [
+        "Joan Miró",
+        "Salvador Dalí",
+        "René Magritte",
+        "Leonora Carrington",
+      ],
+    },
+    hint: "Nationality, Century, Movement",
+    title: "Painters",
+  },
+  {
+    groups: {
+      "Set in London": [
+        "Mrs Dalloway",
+        "Oliver Twist",
+        "The Hundred and One Dalmatians",
+        "A Christmas Carol",
+      ],
+      "Title Includes a Character's Name": [
+        "Mrs Dalloway",
+        "Oliver Twist",
+        "Rebecca",
+        "Anna Karenina",
+      ],
+      "Published in the 20th Century": [
+        "Mrs Dalloway",
+        "The Hundred and One Dalmatians",
+        "Rebecca",
+        "To Kill a Mockingbird",
+      ],
+    },
+    hint: "City, Name, Century",
+    title: "Books",
+  },
+  {
+    groups: {
+      "Written by Prince": [
+        "Nothing Compares 2 U",
+        "I Would Die 4 U",
+        "Manic Monday",
+        "Little Red Corvette",
+      ],
+      'Title Uses "U" for "You"': [
+        "Nothing Compares 2 U",
+        "I Would Die 4 U",
+        "U + Ur Hand",
+        "U Can't Touch This",
+      ],
+      "Performed by a Woman": [
+        "Nothing Compares 2 U",
+        "Manic Monday",
+        "U + Ur Hand",
+        "Like a Prayer",
+      ],
+    },
+    hint: "Songwriter, Spelling, Singer",
+    title: "Songs",
+  },
+  {
+    groups: {
+      "Native to New Zealand": ["Kākāpō", "Kiwi", "Kea", "Tūī"],
+      Nocturnal: ["Kākāpō", "Kiwi", "Night Parrot", "Great Horned Owl"],
+      Parrot: ["Kākāpō", "Kea", "Night Parrot", "Scarlet Macaw"],
+    },
+    hint: "Country, Night, Family",
+    title: "Birds",
+  },
+  {
+    groups: {
+      "Played for the Pistons": [
+        "Grant Hill",
+        "Christian Laettner",
+        "Ben Wallace",
+        "Isiah Thomas",
+      ],
+      "Duke University": [
+        "Grant Hill",
+        "Christian Laettner",
+        "Elton Brand",
+        "J. J. Redick",
+      ],
+      "Born in the 1970s": [
+        "Grant Hill",
+        "Ben Wallace",
+        "Elton Brand",
+        "Tim Duncan",
+      ],
+    },
+    hint: "Team, College, Decade",
+    title: "Basketball",
+  },
+  {
+    groups: {
+      "Has an SI Unit Named After Them": [
+        "Michael Faraday",
+        "James Prescott Joule",
+        "André-Marie Ampère",
+        "Nikola Tesla",
+      ],
+      British: [
+        "Michael Faraday",
+        "James Prescott Joule",
+        "Edward Jenner",
+        "Charles Darwin",
+      ],
+      "Born in the 18th Century": [
+        "Michael Faraday",
+        "André-Marie Ampère",
+        "Edward Jenner",
+        "Antoine Lavoisier",
+      ],
+    },
+    hint: "Measurement, Nationality, Century",
+    title: "Scientists",
+  },
+  {
+    groups: {
+      "Formed in Ireland": [
+        "The Cranberries",
+        "Clannad",
+        "The Boomtown Rats",
+        "U2",
+      ],
+      "Female Lead Vocalist": [
+        "The Cranberries",
+        "Clannad",
+        "The Pretenders",
+        "Blondie",
+      ],
+      "Name Is Plural": [
+        "The Cranberries",
+        "The Boomtown Rats",
+        "The Pretenders",
+        "The Killers",
+      ],
+    },
+    hint: "Nationality, Gender, Quantity",
+    title: "Bands",
+  },
+  {
+    groups: {
+      Japanese: ["Suzuki", "Honda", "Daihatsu", "Lexus"],
+      "Named After Its Founder": ["Suzuki", "Honda", "Ford", "Ferrari"],
+      "Founded Before 1925": ["Suzuki", "Daihatsu", "Ford", "Fiat"],
+    },
+    hint: "Country, Namesake, Era",
+    title: "Automakers",
+  },
+  {
+    groups: {
+      "Played Tight End": [
+        "Rob Gronkowski",
+        "Ben Coates",
+        "Jimmy Graham",
+        "Tony Gonzalez",
+      ],
+      "Played for New England": [
+        "Rob Gronkowski",
+        "Ben Coates",
+        "Julian Edelman",
+        "Drew Bledsoe",
+      ],
+      "Born in the 1980s": [
+        "Rob Gronkowski",
+        "Jimmy Graham",
+        "Julian Edelman",
+        "Marshawn Lynch",
+      ],
+    },
+    hint: "Position, Team, Decade",
+    title: "Football",
+  },
+  {
+    groups: {
+      "Released in the 1990s": ["Java", "Haskell", "JavaScript", "Python"],
+      "Statically Typed": ["Java", "Haskell", "Go", "Pascal"],
+      "Created at a Company": ["Java", "JavaScript", "Go", "Smalltalk"],
+    },
+    hint: "Decade, Types, Origin",
+    title: "Programming Languages",
+  },
+  {
+    groups: {
+      "Anthology Series": [
+        "American Horror Story",
+        "Monster",
+        "Fargo",
+        "Black Mirror",
+      ],
+      "Created by Ryan Murphy": [
+        "American Horror Story",
+        "Monster",
+        "Nip/Tuck",
+        "Glee",
+      ],
+      "Premiered on FX": [
+        "American Horror Story",
+        "Fargo",
+        "Nip/Tuck",
+        "The Shield",
+      ],
+    },
+    hint: "Format, Creator, Network",
+    title: "TV Shows",
+  },
+  {
+    groups: {
+      "Born in the United States": [
+        "T. S. Eliot",
+        "Walt Whitman",
+        "Louise Glück",
+        "Maya Angelou",
+      ],
+      "Born in the 19th Century": [
+        "T. S. Eliot",
+        "Walt Whitman",
+        "W. B. Yeats",
+        "Christina Rossetti",
+      ],
+      "Nobel Prize Winner": [
+        "T. S. Eliot",
+        "Louise Glück",
+        "W. B. Yeats",
+        "Pablo Neruda",
+      ],
+    },
+    hint: "Birthplace, Century, Prize",
+    title: "Poets",
+  },
+  {
+    groups: {
+      "Root Vegetable": ["Daikon", "Rutabaga", "Taro", "Potato"],
+      Cruciferous: ["Daikon", "Rutabaga", "Bok Choy", "Broccoli"],
+      "Native to Asia": ["Daikon", "Taro", "Bok Choy", "Eggplant"],
+    },
+    hint: "Underground, Family, Continent",
+    title: "Vegetables",
+  },
+  {
+    groups: {
+      "Born in Ireland": [
+        "Dolores O'Riordan",
+        "Sinéad O'Connor",
+        "Glen Hansard",
+        "Hozier",
+      ],
+      "Female Vocalist": [
+        "Dolores O'Riordan",
+        "Sinéad O'Connor",
+        "Alanis Morissette",
+        "Björk",
+      ],
+      "Born in the 1970s": [
+        "Dolores O'Riordan",
+        "Glen Hansard",
+        "Alanis Morissette",
+        "Eminem",
+      ],
+    },
+    hint: "Birthplace, Voice, Decade",
+    title: "Musicians",
+  },
+  {
+    groups: {
+      "U.S. Fought as a Belligerent": [
+        "Vietnam War",
+        "World War I",
+        "War in Afghanistan",
+        "American Civil War",
+      ],
+      "Ended in the 20th Century": [
+        "Vietnam War",
+        "World War I",
+        "Russo-Japanese War",
+        "Spanish Civil War",
+      ],
+      "Fought Mainly in Asia": [
+        "Vietnam War",
+        "War in Afghanistan",
+        "Russo-Japanese War",
+        "First Opium War",
+      ],
+    },
+    hint: "Combatant, Century, Continent",
+    title: "Wars",
+  },
+  {
+    groups: {
+      "Directed by Christopher Nolan": [
+        "The Prestige",
+        "Memento",
+        "The Dark Knight Rises",
+        "Oppenheimer",
+      ],
+      "Released in the 2000s": [
+        "The Prestige",
+        "Memento",
+        "American Psycho",
+        "No Country for Old Men",
+      ],
+      "Stars Christian Bale": [
+        "The Prestige",
+        "The Dark Knight Rises",
+        "American Psycho",
+        "The Big Short",
+      ],
+    },
+    hint: "Director, Decade, Star",
+    title: "Movies",
+  },
+  {
+    groups: {
+      "In the Alps": ["Matterhorn", "Mont Blanc", "Eiger", "Triglav"],
+      "On an International Border": [
+        "Matterhorn",
+        "Mont Blanc",
+        "Mount Saint Elias",
+        "K2",
+      ],
+      "First Climbed in the 19th Century": [
+        "Matterhorn",
+        "Eiger",
+        "Mount Saint Elias",
+        "Pikes Peak",
+      ],
+    },
+    hint: "Range, Border, Century",
+    title: "Mountains",
+  },
+  {
+    groups: {
+      "Born in Ohio": [
+        "James A. Garfield",
+        "Warren G. Harding",
+        "Ulysses S. Grant",
+        "William Howard Taft",
+      ],
+      "Died in Office": [
+        "James A. Garfield",
+        "Warren G. Harding",
+        "Zachary Taylor",
+        "John F. Kennedy",
+      ],
+      "Served in the 19th Century": [
+        "James A. Garfield",
+        "Ulysses S. Grant",
+        "Zachary Taylor",
+        "James K. Polk",
+      ],
+    },
+    hint: "State, Tenure, Century",
+    title: "US Presidents",
+  },
+  {
+    groups: {
+      "Pixar Film": ["Finding Nemo", "WALL-E", "A Bug's Life", "Cars"],
+      "Won Best Animated Feature Oscar": [
+        "Finding Nemo",
+        "WALL-E",
+        "Zootopia",
+        "Frozen",
+      ],
+      "Features Talking Animals": [
+        "Finding Nemo",
+        "A Bug's Life",
+        "Zootopia",
+        "The Lion King",
+      ],
+    },
+    hint: "Studio, Award, Animals",
+    title: "Animated Movies",
+  },
+  {
+    groups: {
+      'Name Includes "Dollar"': [
+        "US Dollar",
+        "Australian Dollar",
+        "Canadian Dollar",
+        "New Taiwan Dollar",
+      ],
+      "Used in Multiple Countries": [
+        "US Dollar",
+        "Australian Dollar",
+        "Euro",
+        "Swiss Franc",
+      ],
+      "Used in the Americas": [
+        "US Dollar",
+        "Canadian Dollar",
+        "Euro",
+        "Mexican Peso",
+      ],
+    },
+    hint: "Name, Borders, Hemisphere",
+    title: "Currencies",
+  },
+  {
+    groups: {
+      "Won Australian Open Singles": [
+        "Andre Agassi",
+        "Serena Williams",
+        "Yevgeny Kafelnikov",
+        "Stefan Edberg",
+      ],
+      American: [
+        "Andre Agassi",
+        "Serena Williams",
+        "Michael Chang",
+        "Bill Tilden",
+      ],
+      "Born in the 1970s": [
+        "Andre Agassi",
+        "Yevgeny Kafelnikov",
+        "Michael Chang",
+        "Gustavo Kuerten",
+      ],
+    },
+    hint: "Major, Nationality, Decade",
+    title: "Tennis",
+  },
+];
+
 export let puzzles = demo.concat(
   week1,
   week2,
@@ -10530,5 +11115,6 @@ export let puzzles = demo.concat(
   week62,
   block1,
   block2,
+  block3,
   // Append new content here as blocks: block2, block3, ... (28 puzzles each).
 );

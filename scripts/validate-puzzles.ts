@@ -132,6 +132,147 @@ export function collisions(
   return errors;
 }
 
+export let reuseLimits = {
+  // Labels and items from this many most recent puzzles (the previous block)
+  // may not be reused.
+  previousBlock: 28,
+  // Labels and items from this many prior puzzles with the same title may not
+  // be reused.
+  sameTitle: 5,
+};
+
+let ignoredWords = new Set(["a", "an", "is", "of", "the"]);
+
+// Collapses case, punctuation, and filler words so rewordings of one label
+// ("Played for Red Sox", "Played for the Red Sox") compare equal.
+export function normalizeLabel(label: string) {
+  return label
+    .toLowerCase()
+    .replace(/[-'’]/g, "")
+    .split(/[^a-z0-9]+/)
+    .filter((word) => word && !ignoredWords.has(word))
+    .join(" ");
+}
+
+// The keys in the top half of a frequency table, ignoring one-off uses. Ties
+// share a rank, so a key is overused when fewer than half of all keys are
+// strictly more common than it.
+export function overused(counts: Map<string, number>) {
+  let values = [...counts.values()];
+  let result = new Set<string>();
+  for (let [key, count] of counts) {
+    let above = values.filter((value) => value > count).length;
+    if (count >= 2 && above < values.length / 2) result.add(key);
+  }
+  return result;
+}
+
+function tally(keys: Array<string>) {
+  let counts = new Map<string, number>();
+  for (let key of keys) counts.set(key, (counts.get(key) ?? 0) + 1);
+  return counts;
+}
+
+let labelsOf = (puzzle: Candidate) =>
+  Object.keys(puzzle.groups).map((label) => label.toLowerCase());
+let itemsOf = (puzzle: Candidate) => [
+  ...new Set(
+    Object.values(puzzle.groups)
+      .flat()
+      .map((item) => item.toLowerCase()),
+  ),
+];
+
+// Enforces the reuse rules in the create-puzzles skill's rules.md for new
+// candidates. Earlier candidates count as history for later ones, so two
+// same-title puzzles in one block are checked against each other.
+export function reuse(
+  candidates: Array<Candidate>,
+  existing: Array<Candidate>,
+  limits = reuseLimits,
+): Array<string> {
+  let errors: Array<string> = [];
+  let previous = existing.slice(-limits.previousBlock);
+  let previousLabels = new Set(previous.flatMap(labelsOf));
+  let previousItems = new Set(previous.flatMap(itemsOf));
+
+  for (let [index, puzzle] of candidates.entries()) {
+    let label = `${puzzle.title} (#${index})`;
+    let history = [...existing, ...candidates.slice(0, index)];
+    let sameTitle = history.filter(({ title }) => title === puzzle.title);
+    let recent = sameTitle.slice(-limits.sameTitle);
+    let checks = [
+      {
+        kind: "label",
+        keys: Object.keys(puzzle.groups),
+        previous: previousLabels,
+        recent: new Set(recent.flatMap(labelsOf)),
+        common: overused(tally(sameTitle.flatMap(labelsOf))),
+      },
+      {
+        kind: "item",
+        keys: [...new Set(Object.values(puzzle.groups).flat())],
+        previous: previousItems,
+        recent: new Set(recent.flatMap(itemsOf)),
+        common: overused(tally(sameTitle.flatMap(itemsOf))),
+      },
+    ];
+
+    for (let check of checks) {
+      for (let key of check.keys) {
+        let lower = key.toLowerCase();
+        if (check.previous.has(lower)) {
+          errors.push(
+            `${label}: ${check.kind} "${key}" used in previous block`,
+          );
+        }
+        if (check.recent.has(lower)) {
+          errors.push(
+            `${label}: ${check.kind} "${key}" used in last ${limits.sameTitle} "${puzzle.title}" puzzles`,
+          );
+        }
+        if (check.common.has(lower)) {
+          errors.push(
+            `${label}: ${check.kind} "${key}" is among the most common for "${puzzle.title}"`,
+          );
+        }
+      }
+    }
+  }
+
+  return errors;
+}
+
+// Flags candidate labels that reword an existing label instead of reusing its
+// exact string. Suggests the most common existing spelling.
+export function rewordings(
+  candidates: Array<Candidate>,
+  existing: Array<Candidate>,
+): Array<string> {
+  let spellings = new Map<string, Map<string, number>>();
+  for (let puzzle of existing) {
+    for (let label of Object.keys(puzzle.groups)) {
+      let key = normalizeLabel(label);
+      let counts = spellings.get(key) ?? new Map<string, number>();
+      counts.set(label, (counts.get(label) ?? 0) + 1);
+      spellings.set(key, counts);
+    }
+  }
+
+  let errors: Array<string> = [];
+  for (let [index, puzzle] of candidates.entries()) {
+    for (let label of Object.keys(puzzle.groups)) {
+      let counts = spellings.get(normalizeLabel(label));
+      if (!counts || counts.has(label)) continue;
+      let [canonical] = [...counts].sort((a, b) => b[1] - a[1])[0]!;
+      errors.push(
+        `${puzzle.title} (#${index}): label "${label}" rewords existing "${canonical}"`,
+      );
+    }
+  }
+  return errors;
+}
+
 // Familiar recurring categories. Kept available but capped per block so blocks
 // stay diverse instead of repeating the same handful of titles.
 export let anchorTitles = new Set([
@@ -156,8 +297,10 @@ export let titleDomains: Record<string, string> = {
   Actors: "Screen",
   Albums: "Music",
   Animals: "Nature",
+  "Animated Movies": "Screen",
   Artists: "Arts",
   Authors: "Arts",
+  Automakers: "Business",
   Bands: "Music",
   Baseball: "Sports",
   Basketball: "Sports",
@@ -170,6 +313,7 @@ export let titleDomains: Record<string, string> = {
   Composers: "Music",
   Constellations: "Science",
   Countries: "Geography",
+  Currencies: "Business",
   Deserts: "Geography",
   Dinosaurs: "Nature",
   "Dog Breeds": "Nature",
@@ -197,10 +341,13 @@ export let titleDomains: Record<string, string> = {
   Philosophers: "Science",
   Planets: "Geography",
   Plays: "Arts",
+  Poets: "Arts",
+  "Programming Languages": "Science",
   Quarterbacks: "Sports",
   Reptiles: "Nature",
   Rivers: "Geography",
   Scientists: "Science",
+  Snakes: "Nature",
   Soccer: "Sports",
   Songs: "Music",
   "Space Missions": "Science",
@@ -210,8 +357,10 @@ export let titleDomains: Record<string, string> = {
   Tennis: "Sports",
   Trees: "Nature",
   "US Presidents": "History",
+  Vegetables: "Food",
   "Video Games": "Screen",
   Volcanoes: "Geography",
+  Wars: "History",
   "Wonders of the World": "Geography",
   "Works of Art": "Arts",
   "World Leaders": "History",
@@ -335,6 +484,14 @@ export function validatePuzzles(
   // candidates being validated before insertion (or when --strict is passed).
   if (!errors.length && collide) {
     errors = collisions(candidates, existing);
+    // The reuse rules are newer than most of the catalog, so they apply only
+    // to candidates checked against existing puzzles before insertion.
+    if (existing.length) {
+      errors.push(
+        ...reuse(candidates, existing),
+        ...rewordings(candidates, existing),
+      );
+    }
   }
 
   return { errors, warnings };
