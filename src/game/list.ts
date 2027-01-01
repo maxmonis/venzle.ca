@@ -11137,7 +11137,7 @@ let block4: Block = [
       "Title Includes Parentheses": [
         "Love Story (Taylor's Version)",
         "(Love Is Like a) Heat Wave",
-        "Fearless (Taylor's Version)",
+        "I Can Fix Him (No Really I Can)",
         "(Sittin' On) The Dock of the Bay",
       ],
       'Title Contains "Love"': [
@@ -11148,7 +11148,7 @@ let block4: Block = [
       ],
       "By Taylor Swift": [
         "Love Story (Taylor's Version)",
-        "Fearless (Taylor's Version)",
+        "I Can Fix Him (No Really I Can)",
         "Lover",
         "Anti-Hero",
       ],
