@@ -11326,13 +11326,13 @@ let block4: Block = [
     groups: {
       "Located in the Louvre": [
         "La Grande Odalisque",
-        "Winged Victory of Samothrace",
+        "The Lacemaker",
         "The Raft of the Medusa",
         "The Seated Scribe",
       ],
       "Depicts a Woman": [
         "La Grande Odalisque",
-        "Winged Victory of Samothrace",
+        "The Lacemaker",
         "Whistler's Mother",
         "Girl with a Pearl Earring",
       ],
