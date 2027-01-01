@@ -11050,6 +11050,541 @@ let block3: Block = [
   },
 ];
 
+let block4: Block = [
+  {
+    groups: {
+      "In South America": ["Bogotá", "Quito", "Lima", "Caracas"],
+      "Over 2,000 Meters Above Sea Level": [
+        "Bogotá",
+        "Quito",
+        "Asmara",
+        "Thimphu",
+      ],
+      "Name Ends with the Letter A": ["Bogotá", "Lima", "Asmara", "Ottawa"],
+    },
+    hint: "Continent, Elevation, Spelling",
+    title: "Capitals",
+  },
+  {
+    groups: {
+      "Sung in Italian": [
+        "The Barber of Seville",
+        "Rigoletto",
+        "Don Giovanni",
+        "Turandot",
+      ],
+      "Premiered in the 19th Century": [
+        "The Barber of Seville",
+        "Rigoletto",
+        "Carmen",
+        "Faust",
+      ],
+      "Set in Spain": [
+        "The Barber of Seville",
+        "Don Giovanni",
+        "Carmen",
+        "L'heure espagnole",
+      ],
+    },
+    hint: "Language, Century, Setting",
+    title: "Operas",
+  },
+  {
+    groups: {
+      "Played for the Oilers": [
+        "Wayne Gretzky",
+        "Jari Kurri",
+        "Jason Arnott",
+        "Grant Fuhr",
+      ],
+      "Played for the Rangers": [
+        "Wayne Gretzky",
+        "Jari Kurri",
+        "Eric Lindros",
+        "Brian Leetch",
+      ],
+      "Played Center": [
+        "Wayne Gretzky",
+        "Jason Arnott",
+        "Eric Lindros",
+        "Steve Yzerman",
+      ],
+    },
+    hint: "Team, Team, Position",
+    title: "Hockey",
+  },
+  {
+    groups: {
+      "Lived in the Jurassic": [
+        "Dilophosaurus",
+        "Brachiosaurus",
+        "Cryolophosaurus",
+        "Diplodocus",
+      ],
+      "Appears in Jurassic Park (1993)": [
+        "Dilophosaurus",
+        "Brachiosaurus",
+        "Parasaurolophus",
+        "Gallimimus",
+      ],
+      "Has a Head Crest": [
+        "Dilophosaurus",
+        "Cryolophosaurus",
+        "Parasaurolophus",
+        "Corythosaurus",
+      ],
+    },
+    hint: "Period, Spielberg, Headgear",
+    title: "Dinosaurs",
+  },
+  {
+    groups: {
+      "Title Includes Parentheses": [
+        "I Wanna Dance with Somebody (Who Loves Me)",
+        "I'd Do Anything for Love (But I Won't Do That)",
+        "Exhale (Shoop Shoop)",
+        "(Sittin' On) The Dock of the Bay",
+      ],
+      'Title Contains "Love"': [
+        "I Wanna Dance with Somebody (Who Loves Me)",
+        "I'd Do Anything for Love (But I Won't Do That)",
+        "Greatest Love of All",
+        "Crazy in Love",
+      ],
+      "By Whitney Houston": [
+        "I Wanna Dance with Somebody (Who Loves Me)",
+        "Exhale (Shoop Shoop)",
+        "Greatest Love of All",
+        "How Will I Know",
+      ],
+    },
+    hint: "Punctuation, Word, Artist",
+    title: "Songs",
+  },
+  {
+    groups: {
+      "Orbits Saturn": ["Rhea", "Iapetus", "Phoebe", "Mimas"],
+      "Discovered in the 17th Century": [
+        "Rhea",
+        "Iapetus",
+        "Europa",
+        "Ganymede",
+      ],
+      "Named After a Female Figure": ["Rhea", "Phoebe", "Europa", "Titania"],
+    },
+    hint: "Planet, Century, Namesake",
+    title: "Moons",
+  },
+  {
+    groups: {
+      "Directed by Tim Burton": [
+        "Sweeney Todd",
+        "Ed Wood",
+        "Big Fish",
+        "Beetlejuice",
+      ],
+      "Stars Johnny Depp": [
+        "Sweeney Todd",
+        "Ed Wood",
+        "The Lone Ranger",
+        "Donnie Brasco",
+      ],
+      "Features Helena Bonham Carter": [
+        "Sweeney Todd",
+        "Big Fish",
+        "The Lone Ranger",
+        "The King's Speech",
+      ],
+    },
+    hint: "Director, Actor, Actress",
+    title: "Movies",
+  },
+  {
+    groups: {
+      "Contains Vodka": [
+        "Moscow Mule",
+        "Cosmopolitan",
+        "White Russian",
+        "Espresso Martini",
+      ],
+      "Contains Fruit Juice": [
+        "Moscow Mule",
+        "Cosmopolitan",
+        "Singapore Sling",
+        "Whiskey Sour",
+      ],
+      "Name Includes a Place or Nationality": [
+        "Moscow Mule",
+        "White Russian",
+        "Singapore Sling",
+        "Manhattan",
+      ],
+    },
+    hint: "Spirit, Mixer, Geography",
+    title: "Cocktails",
+  },
+  {
+    groups: {
+      'Known as "the Great"': [
+        "Peter the Great",
+        "Ivan the Great",
+        "Frederick the Great",
+        "Alfred the Great",
+      ],
+      "Ruled Russia": [
+        "Peter the Great",
+        "Ivan the Great",
+        "Paul I",
+        "Nicholas II",
+      ],
+      "18th Century": [
+        "Peter the Great",
+        "Frederick the Great",
+        "Paul I",
+        "Louis XVI",
+      ],
+    },
+    hint: "Epithet, Country, Century",
+    title: "Monarchs",
+  },
+  {
+    groups: {
+      "Born in California": [
+        "Ritchie Valens",
+        "Jenni Rivera",
+        "Bradley Nowell",
+        "Jerry Garcia",
+      ],
+      "Died in a Plane Crash": [
+        "Ritchie Valens",
+        "Jenni Rivera",
+        "Otis Redding",
+        "John Denver",
+      ],
+      "Died Before Age 30": [
+        "Ritchie Valens",
+        "Bradley Nowell",
+        "Otis Redding",
+        "Selena",
+      ],
+    },
+    hint: "State, Tragedy, Age",
+    title: "Musicians",
+  },
+  {
+    groups: {
+      "In Canada": ["Banff", "Point Pelee", "Kluane", "Bruce Peninsula"],
+      "Established Before 1950": ["Banff", "Point Pelee", "Denali", "Zion"],
+      "Contains Glaciers": ["Banff", "Kluane", "Denali", "North Cascades"],
+    },
+    hint: "Country, Era, Ice",
+    title: "National Parks",
+  },
+  {
+    groups: {
+      "Marvel Comics Character": [
+        "Storm",
+        "Iron Man",
+        "Black Widow",
+        "Captain America",
+      ],
+      "Can Fly": ["Storm", "Iron Man", "Supergirl", "Superman"],
+      Female: ["Storm", "Black Widow", "Supergirl", "Batgirl"],
+    },
+    hint: "Publisher, Power, Gender",
+    title: "Superheroes",
+  },
+  {
+    groups: {
+      "Appeared in Tombstone": [
+        "Bill Paxton",
+        "Michael Biehn",
+        "Powers Boothe",
+        "Kurt Russell",
+      ],
+      "Appeared in James Cameron Film(s)": [
+        "Bill Paxton",
+        "Michael Biehn",
+        "Michelle Rodriguez",
+        "Sigourney Weaver",
+      ],
+      "Born in Texas": [
+        "Bill Paxton",
+        "Powers Boothe",
+        "Michelle Rodriguez",
+        "Patrick Swayze",
+      ],
+    },
+    hint: "Western, Director, State",
+    title: "Actors",
+  },
+  {
+    groups: {
+      Radioactive: ["Tennessine", "Polonium", "Thorium", "Radium"],
+      "Named After a Place": ["Tennessine", "Polonium", "Thulium", "Germanium"],
+      "Name Starts With T": ["Tennessine", "Thorium", "Thulium", "Titanium"],
+    },
+    hint: "Decay, Geography, Letter",
+    title: "Elements",
+  },
+  {
+    groups: {
+      "Located in the Louvre": [
+        "La Grande Odalisque",
+        "Winged Victory of Samothrace",
+        "The Raft of the Medusa",
+        "The Seated Scribe",
+      ],
+      "Depicts a Woman": [
+        "La Grande Odalisque",
+        "Winged Victory of Samothrace",
+        "Whistler's Mother",
+        "Girl with a Pearl Earring",
+      ],
+      "19th Century": [
+        "La Grande Odalisque",
+        "The Raft of the Medusa",
+        "Whistler's Mother",
+        "Wanderer above the Sea of Fog",
+      ],
+    },
+    hint: "Museum, Subject, Century",
+    title: "Works of Art",
+  },
+  {
+    groups: {
+      "Played for the Rockets": [
+        "Ralph Sampson",
+        "Yao Ming",
+        "Moses Malone",
+        "Tracy McGrady",
+      ],
+      "Drafted First Overall": [
+        "Ralph Sampson",
+        "Yao Ming",
+        "James Worthy",
+        "Kwame Brown",
+      ],
+      "Played in the 1980s": [
+        "Ralph Sampson",
+        "Moses Malone",
+        "James Worthy",
+        "Dominique Wilkins",
+      ],
+    },
+    hint: "Team, Draft, Decade",
+    title: "Basketball",
+  },
+  {
+    groups: {
+      "Also a Woman's Name": ["Hyacinth", "Lily", "Daphne", "Daisy"],
+      "Grows from a Bulb": ["Hyacinth", "Lily", "Narcissus", "Snowdrop"],
+      "Shares Name with Greek Mythology Figure": [
+        "Hyacinth",
+        "Daphne",
+        "Narcissus",
+        "Adonis",
+      ],
+    },
+    hint: "Name, Root, Myth",
+    title: "Flowers",
+  },
+  {
+    groups: {
+      "By Bruce Springsteen": [
+        "Nebraska",
+        "Tunnel of Love",
+        "Greetings from Asbury Park, N.J.",
+        "The Rising",
+      ],
+      "Released in the 1980s": [
+        "Nebraska",
+        "Tunnel of Love",
+        "Graceland",
+        "Purple Rain",
+      ],
+      "Title Includes a Place Name": [
+        "Nebraska",
+        "Greetings from Asbury Park, N.J.",
+        "Graceland",
+        "Nashville Skyline",
+      ],
+    },
+    hint: "Artist, Decade, Geography",
+    title: "Albums",
+  },
+  {
+    groups: {
+      "Features a Star": ["Senegal", "Brazil", "Vietnam", "Somalia"],
+      "Includes Green": ["Senegal", "Brazil", "Bulgaria", "Nigeria"],
+      "Includes Red": ["Senegal", "Vietnam", "Bulgaria", "Japan"],
+    },
+    hint: "Shape, Color, Color",
+    title: "Flags",
+  },
+  {
+    groups: {
+      Sank: ["Andrea Doria", "Lusitania", "Bismarck", "Endurance"],
+      "Ocean Liner": ["Andrea Doria", "Lusitania", "Queen Mary", "Mauretania"],
+      "Named After a Person": [
+        "Andrea Doria",
+        "Bismarck",
+        "Queen Mary",
+        "USS Nimitz",
+      ],
+    },
+    hint: "Fate, Type, Namesake",
+    title: "Ships",
+  },
+  {
+    groups: {
+      "Remake of a Foreign Series": [
+        "House of Cards",
+        "Homeland",
+        "Money Heist: Korea",
+        "Three's Company",
+      ],
+      "Set in Washington, D.C.": [
+        "House of Cards",
+        "Homeland",
+        "The Residence",
+        "Scandal",
+      ],
+      "Debuted on Netflix": [
+        "House of Cards",
+        "Money Heist: Korea",
+        "The Residence",
+        "Ozark",
+      ],
+    },
+    hint: "Origin, City, Platform",
+    title: "TV Shows",
+  },
+  {
+    groups: {
+      French: ["Roquefort", "Fourme d'Ambert", "Ossau-Iraty", "Comté"],
+      "Blue Cheese": ["Roquefort", "Fourme d'Ambert", "Lanark Blue", "Stilton"],
+      "Made from Sheep's Milk": [
+        "Roquefort",
+        "Ossau-Iraty",
+        "Lanark Blue",
+        "Manchego",
+      ],
+    },
+    hint: "Country, Mold, Milk",
+    title: "Cheeses",
+  },
+  {
+    groups: {
+      "Won the Masters": [
+        "Seve Ballesteros",
+        "Arnold Palmer",
+        "Bernhard Langer",
+        "Ben Crenshaw",
+      ],
+      "Won The Open Championship": [
+        "Seve Ballesteros",
+        "Arnold Palmer",
+        "Ernie Els",
+        "John Daly",
+      ],
+      "Born Outside the United States": [
+        "Seve Ballesteros",
+        "Bernhard Langer",
+        "Ernie Els",
+        "Colin Montgomerie",
+      ],
+    },
+    hint: "Major, Major, Birthplace",
+    title: "Golfers",
+  },
+  {
+    groups: {
+      "Used a Pen Name": [
+        "Lewis Carroll",
+        "Dr. Seuss",
+        "George Eliot",
+        "O. Henry",
+      ],
+      "Wrote Children's Books": [
+        "Lewis Carroll",
+        "Dr. Seuss",
+        "Beatrix Potter",
+        "Maurice Sendak",
+      ],
+      "Born in England": [
+        "Lewis Carroll",
+        "George Eliot",
+        "Beatrix Potter",
+        "E. M. Forster",
+      ],
+    },
+    hint: "Alias, Audience, Birthplace",
+    title: "Authors",
+  },
+  {
+    groups: {
+      "Has Multiple Heads": ["Hydra", "Geryon", "Cerberus", "Briareus"],
+      "Killed by Heracles": ["Hydra", "Geryon", "Nemean Lion", "Nessus"],
+      "Child of Echidna": ["Hydra", "Cerberus", "Nemean Lion", "Sphinx"],
+    },
+    hint: "Anatomy, Slayer, Mother",
+    title: "Greek Mythology",
+  },
+  {
+    groups: {
+      "Formed in Sweden": ["Roxette", "ABBA", "Axwell & Ingrosso", "The Hives"],
+      "Has Had Female Member(s)": [
+        "Roxette",
+        "ABBA",
+        "The Carpenters",
+        "Fleetwood Mac",
+      ],
+      Duo: ["Roxette", "Axwell & Ingrosso", "The Carpenters", "Daft Punk"],
+    },
+    hint: "Country, Gender, Size",
+    title: "Bands",
+  },
+  {
+    groups: {
+      "Invented by Accident": [
+        "Microwave Oven",
+        "Slinky",
+        "Friction Match",
+        "Mauve Dye",
+      ],
+      "Invented in the 20th Century": [
+        "Microwave Oven",
+        "Slinky",
+        "Blender",
+        "Helicopter",
+      ],
+      "Used in the Kitchen": [
+        "Microwave Oven",
+        "Friction Match",
+        "Blender",
+        "Can Opener",
+      ],
+    },
+    hint: "Serendipity, Century, Room",
+    title: "Inventions",
+  },
+  {
+    groups: {
+      "Name Starts With M": ["Maine", "Michigan", "Massachusetts", "Missouri"],
+      "Borders Canada": ["Maine", "Michigan", "New Hampshire", "Vermont"],
+      "Touches the Atlantic Ocean": [
+        "Maine",
+        "Massachusetts",
+        "New Hampshire",
+        "Delaware",
+      ],
+    },
+    hint: "Letter, Border, Ocean",
+    title: "States",
+  },
+];
+
 export let puzzles = demo.concat(
   week1,
   week2,
@@ -11116,5 +11651,6 @@ export let puzzles = demo.concat(
   block1,
   block2,
   block3,
+  block4,
   // Append new content here as blocks: block2, block3, ... (28 puzzles each).
 );
