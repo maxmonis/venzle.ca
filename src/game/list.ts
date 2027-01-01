@@ -11115,47 +11115,42 @@ let block4: Block = [
   },
   {
     groups: {
+      Herbivore: ["Shunosaurus", "Diplodocus", "Sinoceratops", "Ankylosaurus"],
       "Lived in the Jurassic": [
-        "Dilophosaurus",
-        "Brachiosaurus",
-        "Cryolophosaurus",
+        "Shunosaurus",
         "Diplodocus",
+        "Guanlong",
+        "Ceratosaurus",
       ],
-      "Appears in Jurassic Park (1993)": [
-        "Dilophosaurus",
-        "Brachiosaurus",
-        "Parasaurolophus",
-        "Gallimimus",
-      ],
-      "Has a Head Crest": [
-        "Dilophosaurus",
-        "Cryolophosaurus",
-        "Parasaurolophus",
-        "Corythosaurus",
+      "Found in China": [
+        "Shunosaurus",
+        "Sinoceratops",
+        "Guanlong",
+        "Microraptor",
       ],
     },
-    hint: "Period, Crichton, Headgear",
+    hint: "Diet, Period, Country",
     title: "Dinosaurs",
   },
   {
     groups: {
       "Title Includes Parentheses": [
-        "I Wanna Dance with Somebody (Who Loves Me)",
-        "I'd Do Anything for Love (But I Won't Do That)",
-        "Exhale (Shoop Shoop)",
+        "Love Story (Taylor's Version)",
+        "(Love Is Like a) Heat Wave",
+        "Fearless (Taylor's Version)",
         "(Sittin' On) The Dock of the Bay",
       ],
       'Title Contains "Love"': [
-        "I Wanna Dance with Somebody (Who Loves Me)",
-        "I'd Do Anything for Love (But I Won't Do That)",
-        "Greatest Love of All",
+        "Love Story (Taylor's Version)",
+        "(Love Is Like a) Heat Wave",
+        "Lover",
         "Crazy in Love",
       ],
-      "By Whitney Houston": [
-        "I Wanna Dance with Somebody (Who Loves Me)",
-        "Exhale (Shoop Shoop)",
-        "Greatest Love of All",
-        "How Will I Know",
+      "By Taylor Swift": [
+        "Love Story (Taylor's Version)",
+        "Fearless (Taylor's Version)",
+        "Lover",
+        "Anti-Hero",
       ],
     },
     hint: "Punctuation, Word, Artist",
@@ -11571,11 +11566,11 @@ let block4: Block = [
   },
   {
     groups: {
-      "Name Starts With M": ["Maine", "Michigan", "Massachusetts", "Missouri"],
+      "Name Starts With M": ["Maine", "Michigan", "Maryland", "Missouri"],
       "Borders Canada": ["Maine", "Michigan", "New Hampshire", "Vermont"],
       "Touches the Atlantic Ocean": [
         "Maine",
-        "Massachusetts",
+        "Maryland",
         "New Hampshire",
         "Delaware",
       ],
