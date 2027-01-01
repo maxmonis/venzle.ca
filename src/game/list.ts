@@ -11110,7 +11110,7 @@ let block4: Block = [
         "Steve Yzerman",
       ],
     },
-    hint: "Team, Team, Position",
+    hint: "Oil Country, Broadway, Position",
     title: "Hockey",
   },
   {
@@ -11134,7 +11134,7 @@ let block4: Block = [
         "Corythosaurus",
       ],
     },
-    hint: "Period, Spielberg, Headgear",
+    hint: "Period, Crichton, Headgear",
     title: "Dinosaurs",
   },
   {
@@ -11268,7 +11268,7 @@ let block4: Block = [
         "Selena",
       ],
     },
-    hint: "State, Tragedy, Age",
+    hint: "State, Flight, Age",
     title: "Musicians",
   },
   {
@@ -11291,7 +11291,7 @@ let block4: Block = [
       "Can Fly": ["Storm", "Iron Man", "Supergirl", "Superman"],
       Female: ["Storm", "Black Widow", "Supergirl", "Batgirl"],
     },
-    hint: "Publisher, Power, Gender",
+    hint: "Publisher, Flight, Gender",
     title: "Superheroes",
   },
   {
@@ -11315,7 +11315,7 @@ let block4: Block = [
         "Patrick Swayze",
       ],
     },
-    hint: "Western, Director, State",
+    hint: "O.K. Corral, Director, State",
     title: "Actors",
   },
   {
@@ -11324,7 +11324,7 @@ let block4: Block = [
       "Named After a Place": ["Tennessine", "Polonium", "Thulium", "Germanium"],
       "Name Starts With T": ["Tennessine", "Thorium", "Thulium", "Titanium"],
     },
-    hint: "Decay, Geography, Letter",
+    hint: "Decay, Namesake, Initial",
     title: "Elements",
   },
   {
@@ -11386,7 +11386,7 @@ let block4: Block = [
         "Adonis",
       ],
     },
-    hint: "Name, Root, Myth",
+    hint: "Name, Underground, Myth",
     title: "Flowers",
   },
   {
@@ -11410,7 +11410,7 @@ let block4: Block = [
         "Nashville Skyline",
       ],
     },
-    hint: "Artist, Decade, Geography",
+    hint: "Artist, Decade, Place",
     title: "Albums",
   },
   {
@@ -11419,7 +11419,7 @@ let block4: Block = [
       "Includes Green": ["Senegal", "Brazil", "Bulgaria", "Nigeria"],
       "Includes Red": ["Senegal", "Vietnam", "Bulgaria", "Japan"],
     },
-    hint: "Shape, Color, Color",
+    hint: "Symbol, Emerald, Ruby",
     title: "Flags",
   },
   {
@@ -11433,7 +11433,7 @@ let block4: Block = [
         "USS Nimitz",
       ],
     },
-    hint: "Fate, Type, Namesake",
+    hint: "Fate, Passengers, Namesake",
     title: "Ships",
   },
   {
@@ -11471,7 +11471,7 @@ let block4: Block = [
         "Manchego",
       ],
     },
-    hint: "Country, Mold, Milk",
+    hint: "Country, Mold, Animal",
     title: "Cheeses",
   },
   {
@@ -11495,7 +11495,7 @@ let block4: Block = [
         "Colin Montgomerie",
       ],
     },
-    hint: "Major, Major, Birthplace",
+    hint: "Green Jacket, Claret Jug, Birthplace",
     title: "Golfers",
   },
   {
@@ -11528,7 +11528,7 @@ let block4: Block = [
       "Killed by Heracles": ["Hydra", "Geryon", "Nemean Lion", "Nessus"],
       "Child of Echidna": ["Hydra", "Cerberus", "Nemean Lion", "Sphinx"],
     },
-    hint: "Anatomy, Slayer, Mother",
+    hint: "Anatomy, Slayer, Parentage",
     title: "Greek Mythology",
   },
   {
@@ -11542,7 +11542,7 @@ let block4: Block = [
       ],
       Duo: ["Roxette", "Axwell & Ingrosso", "The Carpenters", "Daft Punk"],
     },
-    hint: "Country, Gender, Size",
+    hint: "Nationality, Gender, Size",
     title: "Bands",
   },
   {
@@ -11580,7 +11580,7 @@ let block4: Block = [
         "Delaware",
       ],
     },
-    hint: "Letter, Border, Ocean",
+    hint: "Initial, Border, Ocean",
     title: "States",
   },
 ];
